@@ -1,0 +1,26 @@
+name : Deploy fastapi application on homeserver
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses : actions/checkout@v4
+
+      - name : Deploy via SSH
+        uses : appleboy/ssh-action@v0.1.6
+        with:
+          host : ${{ secrets.HOME_SERVER_HOST }}
+          username : ${{ secrets.HOME_SERVER_USER }}
+          key : ${{ secrets.HOME_SERVER_SSH_KEY }}
+          script : |
+            cd /home/r4m1m/BackendExp
+            git pull origin main
+            docker-compose down
+            docker-compose up -d --build
+        
