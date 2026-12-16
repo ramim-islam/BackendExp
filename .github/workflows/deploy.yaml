@@ -1,26 +1,38 @@
-name : Deploy fastapi application on homeserver
+name: Deploy FastAPI to home server
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
+    environment: prod
     steps:
-      - name: Checkout code
-        uses : actions/checkout@v4
+      - name: Pull latest code
+        run: |
+          set -e
+          cd /home/r4m1m/BackendExp
+          git fetch origin main
+          git reset --hard origin/main
 
-      - name : Deploy via SSH
-        uses : appleboy/ssh-action@v0.1.6
-        with:
-          host : ${{ secrets.HOME_SERVER_HOST }}
-          username : ${{ secrets.HOME_SERVER_USER }}
-          key : ${{ secrets.HOME_SERVER_SSH_KEY }}
-          script : |
-            cd /home/r4m1m/BackendExp
-            git pull origin main
-            docker-compose down
-            docker-compose up -d --build
-        
+      - name: Build and restart
+        run: |
+          set -e
+          cd /home/r4m1m/BackendExp
+          docker compose build
+          docker compose up -d
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 10); do
+            curl -fsS http://127.0.0.1:8000/health && exit 0
+            sleep 3
+          done
+          echo "Health check failed"
+          docker compose -f /home/r4m1m/BackendExp/docker-compose.yml logs --tail 50
+          exit 1
