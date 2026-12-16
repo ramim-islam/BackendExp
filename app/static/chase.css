@@ -1,0 +1,141 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #87cdee;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage, #stage canvas { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: fixed; top: 12px; left: 12px; right: 12px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  pointer-events: none; gap: 10px;
+}
+.panel {
+  background: rgba(10, 40, 70, 0.45);
+  backdrop-filter: blur(6px);
+  border-radius: 14px;
+  padding: 8px 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.panel.left .dist { font-size: 34px; font-weight: 800; line-height: 1; }
+.panel.left small { font-size: 16px; margin-left: 2px; }
+.tiny { font-size: 12px; opacity: 0.85; margin-top: 3px; }
+.panel.center { min-width: 220px; text-align: center; }
+.danger-label { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px; }
+.danger-label img { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #ff4d6d; }
+.bar, .stam {
+  height: 10px; border-radius: 6px; margin-top: 6px;
+  background: rgba(255, 255, 255, 0.25); overflow: hidden;
+}
+#dangerFill { height: 100%; width: 0; background: #4cd964; transition: background 0.2s; }
+.panel.right { text-align: right; min-width: 120px; }
+.roses { font-size: 20px; font-weight: 800; }
+#stamFill { height: 100%; width: 100%; background: linear-gradient(90deg, #ffd23f, #ff9f1c); }
+
+/* ---------- Speech + text ---------- */
+#bubble {
+  position: fixed; left: 0; top: 0;
+  max-width: 260px;
+  background: #fff; color: #b0122d;
+  font-weight: 800; font-size: 17px; line-height: 1.25;
+  padding: 10px 14px; border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  pointer-events: none; text-align: center;
+  will-change: transform;
+}
+#bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -10px; margin-left: -10px;
+  border: 10px solid transparent; border-bottom: 0; border-top-color: #fff;
+}
+#toast {
+  position: fixed; left: 50%; bottom: 22%;
+  transform: translateX(-50%);
+  font-size: 26px; font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#big {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  font-size: min(22vw, 160px); font-weight: 900;
+  color: #fff; text-shadow: 0 6px 0 #e63950, 0 10px 30px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+.pop { animation: pop 0.6s ease-out; }
+@keyframes pop { from { transform: scale(1.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: rgba(10, 30, 50, 0.35);
+  padding: 16px;
+}
+.card {
+  background: rgba(255, 252, 245, 0.96); color: #24324a;
+  border-radius: 22px; padding: 26px 28px; max-width: 480px; width: 100%;
+  text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.faces { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; }
+.faces img { width: 84px; height: 84px; border-radius: 50%; border: 4px solid #ff4d6d; }
+.faces img:last-child { border-color: #3aa0ff; }
+.knife { font-size: 44px; display: inline-block; animation: wob 0.5s ease-in-out infinite alternate; }
+@keyframes wob { from { transform: rotate(-25deg); } to { transform: rotate(20deg); } }
+h1 { font-size: 34px; color: #e63950; letter-spacing: 0.5px; }
+h2 { font-size: 46px; color: #e63950; }
+.sub { margin: 8px 0 14px; font-size: 16px; line-height: 1.45; }
+.controls { text-align: left; font-size: 14px; line-height: 1.9; background: #f1ebde; border-radius: 12px; padding: 10px 14px; }
+kbd {
+  display: inline-block; min-width: 22px; padding: 0 6px; margin-right: 2px;
+  border-radius: 5px; background: #fff; border: 1px solid #c9bfae; border-bottom-width: 3px;
+  font: 700 12px/18px system-ui, sans-serif; text-align: center; color: #333;
+}
+.touch-help { font-size: 13px; margin-top: 10px; opacity: 0.75; }
+.stats { display: flex; justify-content: center; gap: 28px; margin: 6px 0 18px; }
+.stats div { font-size: 34px; font-weight: 800; color: #24324a; }
+.stats small { display: block; font-size: 12px; font-weight: 600; opacity: 0.6; }
+button.primary {
+  margin-top: 16px; border: 0; cursor: pointer;
+  background: linear-gradient(180deg, #ff5c76, #e63950); color: #fff;
+  font: 800 20px "Trebuchet MS", system-ui, sans-serif;
+  padding: 14px 30px; border-radius: 999px;
+  box-shadow: 0 6px 0 #a91f35, 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+button.primary:active { transform: translateY(3px); box-shadow: 0 3px 0 #a91f35; }
+.icon-btn {
+  position: fixed; right: 14px; bottom: 14px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(10, 40, 70, 0.45); color: #fff; font-size: 20px; cursor: pointer;
+}
+
+/* ---------- Touch ---------- */
+#touch { position: fixed; left: 0; right: 0; bottom: 18px; display: flex; justify-content: space-between; padding: 0 18px; pointer-events: none; }
+#touch button {
+  pointer-events: auto; width: 78px; height: 78px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.7); background: rgba(10, 40, 70, 0.45);
+  color: #fff; font-size: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  touch-action: none;
+}
+#touch button span { font-size: 11px; font-weight: 700; }
+#touch button.on { background: rgba(255, 92, 118, 0.7); }
+#tRose { margin-right: auto; margin-left: 14px; }
+
+#loading {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: #87cdee; font-size: 22px; font-weight: 800; z-index: 20;
+}
+@media (max-width: 600px) {
+  .panel { padding: 6px 10px; }
+  .panel.left .dist { font-size: 26px; }
+  .panel.center { min-width: 130px; }
+  .controls { font-size: 12px; }
+  h1 { font-size: 26px; }
+}

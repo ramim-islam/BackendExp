@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Saint Martin Escape 3D</title>
+  <link rel="stylesheet" href="/static/chase.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <div id="hud" class="hidden">
+    <div class="panel left">
+      <div class="dist"><span id="dist">0</span><small>m</small></div>
+      <div class="tiny">Best <span id="best">0</span>m</div>
+    </div>
+    <div class="panel center">
+      <div class="danger-label">
+        <img src="/static/img/her.png" alt="" />
+        <span id="gap">14</span>
+      </div>
+      <div class="bar"><div id="dangerFill"></div></div>
+    </div>
+    <div class="panel right">
+      <div class="roses">🌹 × <span id="roses">1</span></div>
+      <div class="stam"><div id="stamFill"></div></div>
+      <div class="tiny">Stamina</div>
+    </div>
+  </div>
+
+  <div id="bubble" class="hidden"></div>
+  <div id="toast"></div>
+  <div id="big"></div>
+  <button id="muteBtn" class="icon-btn" title="Mute (M)">🔊</button>
+
+  <div id="menu" class="overlay">
+    <div class="card">
+      <div class="faces">
+        <img src="/static/img/her.png" alt="Her" />
+        <span class="knife">🔪</span>
+        <img src="/static/img/him.png" alt="Him" />
+      </div>
+      <h1>Saint Martin Escape</h1>
+      <p class="sub">She found out. She has a <b>very big knife</b>.<br />You are on Saint Martin's beach. <b>RUN!</b></p>
+      <div class="controls">
+        <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</div>
+        <div><kbd>Space</kbd> jump over sandcastles, logs, crabs</div>
+        <div><kbd>Shift</kbd> / <kbd>W</kbd> sprint (uses stamina)</div>
+        <div><kbd>E</kbd> drop a rose 🌹 (she stops for it)</div>
+        <div><kbd>C</kbd> hold to look back · <kbd>P</kbd> pause</div>
+        <div>🥥 Daab = stamina refill + speed boost · Stay out of the sea, it slows you!</div>
+      </div>
+      <div class="touch-help">Touch: drag left/right to steer, tap to jump, use the buttons to sprint and drop roses.</div>
+      <button id="startBtn" class="primary">Run for your life!</button>
+    </div>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="card">
+      <h2>CAUGHT!</h2>
+      <p id="overLine" class="sub"></p>
+      <div class="stats">
+        <div><span id="overDist">0</span>m<small>escaped</small></div>
+        <div><span id="overBest">0</span>m<small>best</small></div>
+      </div>
+      <button id="againBtn" class="primary">Run again (Space)</button>
+    </div>
+  </div>
+
+  <div id="paused" class="overlay hidden">
+    <div class="card"><h2>Paused</h2><p class="sub">She is still waiting…</p>
+      <button id="resumeBtn" class="primary">Resume (P)</button></div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <button id="tSprint">💨<span>Sprint</span></button>
+    <button id="tRose">🌹<span>Rose</span></button>
+    <button id="tJump">⤒<span>Jump</span></button>
+  </div>
+
+  <div id="loading">Loading the beach…</div>
+
+  <script type="module" src="/static/chase.js"></script>
+</body>
+</html>
